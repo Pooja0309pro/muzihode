@@ -1,0 +1,26 @@
+
+resources:
+  jobs:
+    bronze_ingestion_job:
+      name: CUSTOMER_INGESTION
+
+      tasks:
+        # Task 1: Customer Master
+        - task_key: customer_master
+
+          notebook_task:
+            notebook_path: ../notebooks/bronze_autoloader_ingestion.py.ipynb
+
+            base_parameters:
+              config_path: ${workspace.file_path}/configs/bronze/customer.json
+              table_name: customer_master
+
+        # Task 2: Customer Address
+        - task_key: customer_address
+
+          notebook_task:
+            notebook_path: ../notebooks/bronze_autoloader_ingestion.py.ipynb
+
+            base_parameters:
+              config_path: ${workspace.file_path}/configs/bronze/customer.json
+              table_name: customer_address
